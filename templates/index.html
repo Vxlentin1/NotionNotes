@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notion AI Note Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🚀</div>
+            <h1>Notion <span>AI</span> Generator</h1>
+            <p>Générez des notes structurées et homogènes en un clic.</p>
+        </header>
+
+        <main>
+            <section class="config-check" id="configCheck">
+                <div class="status-dot"></div>
+                <span id="configStatus text">Vérification de la configuration...</span>
+            </section>
+
+            <form id="generateForm">
+                <div class="form-group">
+                    <label for="topic">Description de la note</label>
+                    <textarea id="topic" placeholder="Ex: Faire un tuto sur la mise en place d'une GPO ajoutant un lecteur réseau..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="attachment" class="file-label">
+                        <span class="file-icon">📎</span>
+                        <span class="file-name">Joindre un document (PDF, Word, TXT)</span>
+                        <input type="file" id="attachment" accept=".pdf,.docx,.txt" hidden>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-grid">
+                        {% for label in labels %}
+                        <div class="label-chip" data-value="{{ label.name }}" style="--bg-color: {{ label.color }}">
+                            {{ label.name }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" id="selectedLabel" required>
+                </div>
+
+                <button type="submit" id="submitBtn">
+                    <span class="btn-text">Générer l'aperçu (IA)</span>
+                    <div class="loader-inline"></div>
+                </button>
+            </form>
+
+            <div id="previewArea" class="preview-area hidden">
+                <div class="preview-card">
+                    <div class="preview-header">
+                        <input type="text" id="previewIcon" class="icon-input" maxlength="2">
+                        <input type="text" id="previewTitle" class="title-input">
+                    </div>
+                    
+                    <div id="previewContent" class="preview-content">
+                        <!-- Le contenu généré s'affichera ici -->
+                    </div>
+
+                    <div class="refine-box">
+                        <label for="refineInput">Une modification à apporter ?</label>
+                        <div class="refine-input-group">
+                            <input type="text" id="refineInput" placeholder="Ex: Ajoute plus de commandes Linux...">
+                            <button type="button" id="refineBtn" class="secondary-btn">Affiner</button>
+                        </div>
+                    </div>
+
+                    <div class="preview-actions">
+                        <button type="button" id="publishBtn" class="primary-btn">
+                            <span>🚀 Publier sur Notion</span>
+                            <div class="loader-inline"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resultArea" class="result-area hidden">
+                <div class="success-card">
+                    <div class="success-icon">✅</div>
+                    <h3>Note créée avec succès !</h3>
+                    <p id="noteTitle"></p>
+                    <a href="#" id="noteLink" target="_blank" class="btn-link">Ouvrir dans Notion</a>
+                </div>
+            </div>
+
+            <div id="errorArea" class="error-area hidden">
+                <div class="error-card">
+                    <div class="error-icon">⚠️</div>
+                    <p id="errorMessage"></p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Propulsé par Google Gemini & Notion API</p>
+        </footer>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
