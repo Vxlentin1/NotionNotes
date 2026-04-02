@@ -30,7 +30,14 @@ Pour faire fonctionner ce projet, vous aurez besoin de :
 
 ### 2. Configuration locale
 
-Clonez le dépôt et créez un fichier `.env` à la racine :
+Clonez le dépôt :
+
+```bash
+git clone https://github.com/Vxlentin1/NotionNotes.git
+cd NotionNotes
+```
+
+Et créez un fichier `.env` à la racine :
 
 ```env
 NOTION_API_KEY=votre_secret_notion
